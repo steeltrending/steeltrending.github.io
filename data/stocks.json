@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T16:15:26+08:00",
+ "updated": "2026-12-03T02:13:31+08:00",
  "items": [
   {
    "key": "tw",
@@ -192,10 +192,10 @@
    "country": "德國",
    "exchange": "XETRA",
    "currency": "EUR",
-   "price": 11.22,
-   "change": 0.15,
-   "change_pct": 1.36,
-   "asof": "2026-12-01"
+   "price": 11.1,
+   "change": -0.12,
+   "change_pct": -1.07,
+   "asof": "2026-12-02"
   },
   {
    "key": "eu3",
@@ -206,10 +206,10 @@
    "country": "奧地利",
    "exchange": "維也納證交所",
    "currency": "EUR",
-   "price": 34.28,
-   "change": 0.32,
-   "change_pct": 0.94,
-   "asof": "2026-12-01"
+   "price": 34.0,
+   "change": -0.28,
+   "change_pct": -0.82,
+   "asof": "2026-12-02"
   },
   {
    "key": "sea",
@@ -234,10 +234,10 @@
    "country": "印尼",
    "exchange": "IDX",
    "currency": "IDR",
-   "price": 196.0,
-   "change": -1.0,
-   "change_pct": -0.51,
-   "asof": "2026-12-01"
+   "price": 208.0,
+   "change": 12.0,
+   "change_pct": 6.12,
+   "asof": "2026-12-02"
   },
   {
    "key": "sea3",
@@ -249,9 +249,9 @@
    "exchange": "Bursa Malaysia",
    "currency": "MYR",
    "price": 0.47,
-   "change": -0.015,
-   "change_pct": -3.09,
-   "asof": "2026-12-01"
+   "change": 0.0,
+   "change_pct": 0.0,
+   "asof": "2026-12-02"
   },
   {
    "key": "in",
@@ -262,10 +262,10 @@
    "country": "印度",
    "exchange": "NSE",
    "currency": "INR",
-   "price": 163.02,
-   "change": -2.73,
-   "change_pct": -1.65,
-   "asof": "2026-12-01"
+   "price": 161.4,
+   "change": -1.62,
+   "change_pct": -0.99,
+   "asof": "2026-12-02"
   },
   {
    "key": "in2",
@@ -276,10 +276,10 @@
    "country": "印度",
    "exchange": "NSE",
    "currency": "INR",
-   "price": 1333.4,
-   "change": 1.0,
-   "change_pct": 0.08,
-   "asof": "2026-12-01"
+   "price": 1322.5,
+   "change": -10.9,
+   "change_pct": -0.82,
+   "asof": "2026-12-02"
   },
   {
    "key": "in3",
@@ -290,10 +290,10 @@
    "country": "印度",
    "exchange": "NSE",
    "currency": "INR",
-   "price": 160.55,
-   "change": -1.71,
-   "change_pct": -1.05,
-   "asof": "2026-12-01"
+   "price": 161.65,
+   "change": 1.1,
+   "change_pct": 0.69,
+   "asof": "2026-12-02"
   }
  ]
 }
