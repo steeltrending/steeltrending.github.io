@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T08:47:09+08:00",
+ "updated": "2026-12-02T09:12:00+08:00",
  "items": [
   {
    "key": "tw",
@@ -249,7 +249,7 @@
    "exchange": "Bursa Malaysia",
    "currency": "MYR",
    "price": 0.47,
-   "change": -0.02,
+   "change": -0.015,
    "change_pct": -3.09,
    "asof": "2026-12-01"
   },
