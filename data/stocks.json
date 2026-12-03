@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T09:06:22+08:00",
+ "updated": "2026-12-03T14:14:10+08:00",
  "items": [
   {
    "key": "tw",
@@ -10,10 +10,10 @@
    "country": "台灣",
    "exchange": "TWSE",
    "currency": "TWD",
-   "price": 17.45,
-   "change": -0.3,
-   "change_pct": -1.69,
-   "asof": "2026-12-02"
+   "price": 17.65,
+   "change": 0.2,
+   "change_pct": 1.15,
+   "asof": "2026-12-03"
   },
   {
    "key": "tw2",
@@ -24,10 +24,10 @@
    "country": "台灣",
    "exchange": "TWSE",
    "currency": "TWD",
-   "price": 13.3,
-   "change": -0.15,
-   "change_pct": -1.12,
-   "asof": "2026-12-02"
+   "price": 13.6,
+   "change": 0.3,
+   "change_pct": 2.26,
+   "asof": "2026-12-03"
   },
   {
    "key": "tw3",
@@ -38,10 +38,10 @@
    "country": "台灣",
    "exchange": "TWSE",
    "currency": "TWD",
-   "price": 5.7,
-   "change": -0.02,
-   "change_pct": -0.35,
-   "asof": "2026-12-02"
+   "price": 5.74,
+   "change": 0.04,
+   "change_pct": 0.7,
+   "asof": "2026-12-03"
   },
   {
    "key": "cn",
