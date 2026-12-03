@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T20:52:32+08:00",
+ "updated": "2026-12-04T06:07:36+08:00",
  "items": [
   {
    "key": "tw",
@@ -136,10 +136,10 @@
    "country": "美國",
    "exchange": "NYSE",
    "currency": "USD",
-   "price": 258.73,
-   "change": -10.1,
-   "change_pct": -3.76,
-   "asof": "2026-12-02"
+   "price": 262.9,
+   "change": 4.17,
+   "change_pct": 1.61,
+   "asof": "2026-12-03"
   },
   {
    "key": "us2",
@@ -150,10 +150,10 @@
    "country": "美國",
    "exchange": "NASDAQ",
    "currency": "USD",
-   "price": 221.51,
-   "change": -6.27,
-   "change_pct": -2.75,
-   "asof": "2026-12-02"
+   "price": 225.08,
+   "change": 3.57,
+   "change_pct": 1.61,
+   "asof": "2026-12-03"
   },
   {
    "key": "us3",
@@ -164,10 +164,10 @@
    "country": "美國",
    "exchange": "NYSE",
    "currency": "USD",
-   "price": 12.09,
-   "change": -0.44,
-   "change_pct": -3.51,
-   "asof": "2026-12-02"
+   "price": 11.45,
+   "change": -0.64,
+   "change_pct": -5.29,
+   "asof": "2026-12-03"
   },
   {
    "key": "eu",
@@ -178,10 +178,10 @@
    "country": "盧森堡",
    "exchange": "NYSE",
    "currency": "USD",
-   "price": 60.44,
-   "change": -0.85,
-   "change_pct": -1.39,
-   "asof": "2026-12-02"
+   "price": 61.16,
+   "change": 0.72,
+   "change_pct": 1.19,
+   "asof": "2026-12-03"
   },
   {
    "key": "eu2",
@@ -192,10 +192,10 @@
    "country": "德國",
    "exchange": "XETRA",
    "currency": "EUR",
-   "price": 11.1,
-   "change": -0.12,
-   "change_pct": -1.07,
-   "asof": "2026-12-02"
+   "price": 11.21,
+   "change": 0.11,
+   "change_pct": 0.99,
+   "asof": "2026-12-03"
   },
   {
    "key": "eu3",
@@ -206,10 +206,10 @@
    "country": "奧地利",
    "exchange": "維也納證交所",
    "currency": "EUR",
-   "price": 34.0,
-   "change": -0.28,
-   "change_pct": -0.82,
-   "asof": "2026-12-02"
+   "price": 33.7,
+   "change": -0.3,
+   "change_pct": -0.88,
+   "asof": "2026-12-03"
   },
   {
    "key": "sea",
