@@ -13,6 +13,7 @@
 body{margin:0;background:#0F1113}
 a{color:#FF8A47}a:hover{color:#FFB07F}
 </style>
+<style>.cn{border:1px solid #2A2F35;background:#15181B;padding:14px 18px 6px}.cn-hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid #2A2F35}.cn-hd h2{margin:0;font-size:16px;font-weight:900}.cn-hd h2 a{color:#E8E6E1;text-decoration:none}.cn-hd h2 a:hover{color:#FF8A47}.cn-lb{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;color:#9AA0A6}.cn-more{margin-left:auto;font-size:13px;color:#FF8A47;text-decoration:none}.cn-more:hover{text-decoration:underline}.cn-list{margin:0;padding:0;list-style:none}.cn-list li{border-top:1px solid #22262B}.cn-list li:first-child{border-top:0}.cn-list a{display:grid;grid-template-columns:3.2em 1fr;gap:12px;padding:10px 0;text-decoration:none;color:#E8E6E1}.cn-list a:hover .cn-t{color:#FF8A47}.cn-d{font-family:'IBM Plex Mono',monospace;font-size:13px;color:#FF6A1A;padding-top:2px}.cn-t{font-size:15px;line-height:1.65;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.cn-s{display:block;margin-top:2px;font-size:12px;color:#9AA0A6}@media (max-width:640px){.cn{padding:12px 14px 4px}.cn-t{font-size:14px}}</style>
 <style>.hero-ttl{display:flex;align-items:flex-end;gap:24px 28px;flex-wrap:wrap}.sq{margin:0;flex:1 1 170px;max-width:340px;border-left:2px solid #FF6A1A;padding:2px 0 4px 18px}.sq-t{margin:0;font-size:clamp(16px,1.5vw,18px);line-height:1.75;color:#E8E6E1;font-weight:500}.sq-o{margin:8px 0 0;font-size:13px;line-height:1.6;color:#9AA0A6;font-style:italic}.sq-by{margin:10px 0 0;font-size:13px;line-height:1.6;color:#FF8A47}@media (max-width:640px){.sq{max-width:none}.sq-t{font-size:17px}}@media (min-width:700px) and (max-width:1180px){.sq-o{display:none}}
 html{scroll-behavior:smooth}#stock-rows a:hover,#stocks-title a:hover{color:#FF8A47 !important}
 .heat-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
@@ -54,6 +55,11 @@ html{scroll-behavior:smooth}#stock-rows a:hover,#stocks-title a:hover{color:#FF8
 <!-- HERO -->
 <section id="top" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 56px; align-items: end">
 <div style="display: flex; flex-direction: column; gap: 28px">
+<!-- 中鋼新聞：最新三則，取自中鋼新聞專區（data/csc_news.json，每日自動更新） -->
+<section id="csc-top" class="cn" aria-labelledby="cn-h" hidden>
+<div class="cn-hd"><h2 id="cn-h"><a href="csc.html">中鋼新聞</a></h2><span class="cn-lb">CHINA STEEL · LATEST</span><a class="cn-more" href="csc.html">更多 →</a></div>
+<ol class="cn-list" id="cn-list"></ol>
+</section>
 <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.24em; color: #FF6A1A">GLOBAL STEEL · DAILY BRIEF · MARKET</p>
 <div class="hero-ttl"><h1 style="margin: 0; font-size: clamp(64px, 11vw, 132px); font-weight: 900; line-height: 0.95; letter-spacing: 0.02em">鋼鐵<br>潮流</h1>
 <figure id="steel-quote" class="sq" hidden><blockquote class="sq-t"></blockquote><p class="sq-o" lang="en" hidden></p><figcaption class="sq-by"></figcaption></figure></div>
@@ -578,6 +584,25 @@ window.addEventListener('load', function () {
   ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function () { moved = true; }, { once: true, passive: true }); });
   [200, 700, 1500].forEach(function (ms) { setTimeout(function () { if (!moved) t.scrollIntoView({ behavior: 'instant', block: 'start' }); }, ms); });
 });
+</script>
+<script>
+// 首頁主標題上方的中鋼新聞：取中鋼新聞專區最新三則；點選連到當日速報
+(function () {
+  fetch('data/csc_news.json?ts=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+    var items = (d.items || []).slice().sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); }).slice(0, 3);
+    if (!items.length) return;
+    var ol = document.getElementById('cn-list');
+    items.forEach(function (it) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = it.report || 'csc.html'; a.title = it.text;
+      var dd = document.createElement('span'); dd.className = 'cn-d'; dd.textContent = it.date.slice(5).replace('-', '/');
+      var body = document.createElement('span'), t = document.createElement('span'); t.className = 'cn-t'; t.textContent = it.text; body.appendChild(t);
+      if (it.source) { var sc = document.createElement('span'); sc.className = 'cn-s'; sc.textContent = it.source; body.appendChild(sc); }
+      a.appendChild(dd); a.appendChild(body); li.appendChild(a); ol.appendChild(li);
+    });
+    document.getElementById('csc-top').hidden = false;
+  }).catch(function () {});
+})();
 </script>
 </body>
 </html>
