@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T06:07:36+08:00",
+ "updated": "2026-12-04T19:32:34+08:00",
  "items": [
   {
    "key": "tw",
@@ -10,10 +10,10 @@
    "country": "台灣",
    "exchange": "TWSE",
    "currency": "TWD",
-   "price": 17.65,
-   "change": 0.2,
-   "change_pct": 1.15,
-   "asof": "2026-12-03"
+   "price": 17.4,
+   "change": -0.25,
+   "change_pct": -1.42,
+   "asof": "2026-12-04"
   },
   {
    "key": "tw2",
@@ -24,10 +24,10 @@
    "country": "台灣",
    "exchange": "TWSE",
    "currency": "TWD",
-   "price": 13.6,
-   "change": 0.3,
-   "change_pct": 2.26,
-   "asof": "2026-12-03"
+   "price": 13.5,
+   "change": -0.1,
+   "change_pct": -0.74,
+   "asof": "2026-12-04"
   },
   {
    "key": "tw3",
@@ -38,10 +38,10 @@
    "country": "台灣",
    "exchange": "TWSE",
    "currency": "TWD",
-   "price": 5.74,
-   "change": 0.04,
-   "change_pct": 0.7,
-   "asof": "2026-12-03"
+   "price": 5.69,
+   "change": -0.05,
+   "change_pct": -0.87,
+   "asof": "2026-12-04"
   },
   {
    "key": "cn",
@@ -52,10 +52,10 @@
    "country": "中國",
    "exchange": "上交所",
    "currency": "CNY",
-   "price": 6.07,
-   "change": -0.02,
-   "change_pct": -0.33,
-   "asof": "2026-12-03"
+   "price": 6.09,
+   "change": 0.02,
+   "change_pct": 0.33,
+   "asof": "2026-12-04"
   },
   {
    "key": "cn2",
@@ -66,10 +66,10 @@
    "country": "中國",
    "exchange": "深交所",
    "currency": "CNY",
-   "price": 1.83,
-   "change": -0.01,
-   "change_pct": -0.54,
-   "asof": "2026-12-03"
+   "price": 1.8,
+   "change": -0.03,
+   "change_pct": -1.64,
+   "asof": "2026-12-04"
   },
   {
    "key": "cn3",
@@ -80,10 +80,10 @@
    "country": "中國",
    "exchange": "深交所",
    "currency": "CNY",
-   "price": 3.26,
-   "change": -0.04,
-   "change_pct": -1.21,
-   "asof": "2026-12-03"
+   "price": 3.23,
+   "change": -0.03,
+   "change_pct": -0.92,
+   "asof": "2026-12-04"
   },
   {
    "key": "jpkr",
@@ -94,10 +94,10 @@
    "country": "日本",
    "exchange": "東證",
    "currency": "JPY",
-   "price": 693.7,
-   "change": -0.3,
-   "change_pct": -0.04,
-   "asof": "2026-12-03"
+   "price": 683.7,
+   "change": -10.0,
+   "change_pct": -1.44,
+   "asof": "2026-12-04"
   },
   {
    "key": "jpkr2",
@@ -108,10 +108,10 @@
    "country": "日本",
    "exchange": "東證",
    "currency": "JPY",
-   "price": 1862.0,
-   "change": 1.0,
-   "change_pct": 0.05,
-   "asof": "2026-12-03"
+   "price": 1843.0,
+   "change": -19.0,
+   "change_pct": -1.02,
+   "asof": "2026-12-04"
   },
   {
    "key": "jpkr3",
@@ -122,10 +122,10 @@
    "country": "韓國",
    "exchange": "KRX",
    "currency": "KRW",
-   "price": 269000.0,
-   "change": 10000.0,
-   "change_pct": 3.86,
-   "asof": "2026-12-03"
+   "price": 260500.0,
+   "change": -8500.0,
+   "change_pct": -3.16,
+   "asof": "2026-12-04"
   },
   {
    "key": "us",
@@ -220,10 +220,10 @@
    "country": "越南",
    "exchange": "HOSE",
    "currency": "VND",
-   "price": 20100.0,
-   "change": 50.0,
-   "change_pct": 0.25,
-   "asof": "2026-12-03"
+   "price": 20000.0,
+   "change": -100.0,
+   "change_pct": -0.5,
+   "asof": "2026-12-04"
   },
   {
    "key": "sea2",
@@ -234,10 +234,10 @@
    "country": "印尼",
    "exchange": "IDX",
    "currency": "IDR",
-   "price": 204.0,
-   "change": -4.0,
-   "change_pct": -1.92,
-   "asof": "2026-12-03"
+   "price": 198.0,
+   "change": -6.0,
+   "change_pct": -2.94,
+   "asof": "2026-12-04"
   },
   {
    "key": "sea3",
@@ -248,10 +248,10 @@
    "country": "馬來西亞",
    "exchange": "Bursa Malaysia",
    "currency": "MYR",
-   "price": 0.475,
-   "change": 0.005,
-   "change_pct": 1.06,
-   "asof": "2026-12-03"
+   "price": 0.46,
+   "change": -0.015,
+   "change_pct": -3.16,
+   "asof": "2026-12-04"
   },
   {
    "key": "in",
@@ -262,10 +262,10 @@
    "country": "印度",
    "exchange": "NSE",
    "currency": "INR",
-   "price": 161.0,
-   "change": -0.4,
-   "change_pct": -0.25,
-   "asof": "2026-12-03"
+   "price": 161.9,
+   "change": 0.9,
+   "change_pct": 0.56,
+   "asof": "2026-12-04"
   },
   {
    "key": "in2",
@@ -276,10 +276,10 @@
    "country": "印度",
    "exchange": "NSE",
    "currency": "INR",
-   "price": 1318.3,
-   "change": -4.2,
-   "change_pct": -0.32,
-   "asof": "2026-12-03"
+   "price": 1303.6,
+   "change": -14.7,
+   "change_pct": -1.12,
+   "asof": "2026-12-04"
   },
   {
    "key": "in3",
@@ -290,10 +290,10 @@
    "country": "印度",
    "exchange": "NSE",
    "currency": "INR",
-   "price": 160.0,
-   "change": -1.65,
-   "change_pct": -1.02,
-   "asof": "2026-12-03"
+   "price": 159.2,
+   "change": -0.8,
+   "change_pct": -0.5,
+   "asof": "2026-12-04"
   }
  ]
 }
