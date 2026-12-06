@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-05T12:46:29+08:00",
-  "social": { "date": "2026-12-05" },
+  "social": { "date": "2026-12-06" },
   "items": [
     { "key": "sgx_iron_ore", "name": "鐵礦砂", "contract": "SGX 62% Fe 鐵礦砂期貨 近月", "price": 92.26, "change": 0.07, "unit": "USD/t", "asof": "2026-12-04" },
     { "key": "dce_iron_ore", "name": "鐵礦石", "contract": "大連商品交易所 鐵礦石期貨 主力", "price": 654.5, "change": 0.5, "unit": "CNY/t", "asof": "2026-12-04" },
