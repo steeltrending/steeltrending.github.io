@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T16:12:15+08:00",
+ "updated": "2026-12-09T01:39:55+08:00",
  "items": [
   {
    "key": "tw",
@@ -192,10 +192,10 @@
    "country": "德國",
    "exchange": "XETRA",
    "currency": "EUR",
-   "price": 11.16,
-   "change": -0.09,
-   "change_pct": -0.8,
-   "asof": "2026-12-07"
+   "price": 9.95,
+   "change": -1.21,
+   "change_pct": -10.84,
+   "asof": "2026-12-08"
   },
   {
    "key": "eu3",
@@ -206,10 +206,10 @@
    "country": "奧地利",
    "exchange": "維也納證交所",
    "currency": "EUR",
-   "price": 33.76,
-   "change": 0.2,
-   "change_pct": 0.6,
-   "asof": "2026-12-07"
+   "price": 33.4,
+   "change": -0.36,
+   "change_pct": -1.07,
+   "asof": "2026-12-08"
   },
   {
    "key": "sea",
@@ -234,10 +234,10 @@
    "country": "印尼",
    "exchange": "IDX",
    "currency": "IDR",
-   "price": 200.0,
-   "change": 2.0,
-   "change_pct": 1.01,
-   "asof": "2026-12-07"
+   "price": 199.0,
+   "change": -1.0,
+   "change_pct": -0.5,
+   "asof": "2026-12-08"
   },
   {
    "key": "sea3",
@@ -251,7 +251,7 @@
    "price": 0.46,
    "change": 0.0,
    "change_pct": 0.0,
-   "asof": "2026-12-07"
+   "asof": "2026-12-08"
   },
   {
    "key": "in",
@@ -262,10 +262,10 @@
    "country": "印度",
    "exchange": "NSE",
    "currency": "INR",
-   "price": 162.5,
-   "change": 0.6,
-   "change_pct": 0.37,
-   "asof": "2026-12-07"
+   "price": 165.6,
+   "change": 3.1,
+   "change_pct": 1.91,
+   "asof": "2026-12-08"
   },
   {
    "key": "in2",
@@ -276,10 +276,10 @@
    "country": "印度",
    "exchange": "NSE",
    "currency": "INR",
-   "price": 1346.9,
-   "change": 43.3,
-   "change_pct": 3.32,
-   "asof": "2026-12-07"
+   "price": 1353.3,
+   "change": 6.4,
+   "change_pct": 0.48,
+   "asof": "2026-12-08"
   },
   {
    "key": "in3",
@@ -290,10 +290,10 @@
    "country": "印度",
    "exchange": "NSE",
    "currency": "INR",
-   "price": 162.5,
-   "change": 3.3,
-   "change_pct": 2.07,
-   "asof": "2026-12-07"
+   "price": 161.55,
+   "change": -0.95,
+   "change_pct": -0.58,
+   "asof": "2026-12-08"
   }
  ]
 }
