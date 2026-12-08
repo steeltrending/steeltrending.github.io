@@ -38,12 +38,12 @@ def playlists():
         for w in WANT + ["週報"]:
             for m in list(re.finditer(w, html))[:2]:
                 print("  [%s] 片段：" % w, html[max(0, m.start() - 600):m.start() + 200])
-    # 新版 lockupViewModel：contentId 之後不遠處是標題
-    for m in re.finditer(r'"contentId":"((?:PL|OL)[\w-]+)"', html):
-        seg = html[m.end():m.end() + 4000]
-        t = re.search(r'"title":\{"content":"([^"]+)"', seg)
-        if t:
-            found.setdefault(json.loads('"%s"' % t.group(1)), m.group(1))
+    # 新版 lockupViewModel：每個區塊內各有一個標題與 contentId（順序不固定）
+    for seg in html.split('"lockupViewModel":')[1:]:
+        t = re.search(r'"lockupMetadataViewModel":\{"title":\{"content":"([^"]+)"', seg)
+        c = re.search(r'"contentId":"((?:PL|OL)[\w-]+)"', seg)
+        if t and c:
+            found.setdefault(json.loads('"%s"' % t.group(1)), c.group(1))
     # 舊版 gridPlaylistRenderer
     for m in re.finditer(r'"playlistId":"(PL[\w-]+)","thumbnail".{0,3000}?"title":\{"runs":\[\{"text":"([^"]+)"', html):
         found.setdefault(json.loads('"%s"' % m.group(2)), m.group(1))
