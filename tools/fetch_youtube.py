@@ -50,14 +50,38 @@ def playlists():
     return found
 
 
-def feed(pid):
-    root = ET.fromstring(get("https://www.youtube.com/feeds/videos.xml?playlist_id=" + pid))
+def feed(url):
+    """YouTube RSS（頻道或播放清單），回傳 [{id,title,published}]。"""
+    root = ET.fromstring(get(url))
     out = []
     for e in root.findall("a:entry", NS):
         vid = e.findtext("yt:videoId", namespaces=NS)
         if vid:
             out.append({"id": vid, "title": e.findtext("a:title", namespaces=NS), "published": e.findtext("a:published", namespaces=NS)})
-    return root.findtext("a:title", namespaces=NS), out
+    return out
+
+
+def playlist_ids(pid):
+    """播放清單頁上的影片 ID（依清單順序，最多約 100 支）。播放清單 RSS 只給前 15 支，週報清單是舊的在前，所以改讀頁面。"""
+    html = get("https://www.youtube.com/playlist?list=%s&hl=zh-TW" % pid)
+    ids = []
+    for m in re.finditer(r'"(?:playlistVideoRenderer|playlistPanelVideoRenderer)":\{"videoId":"([\w-]{11})"', html):
+        if m.group(1) not in ids:
+            ids.append(m.group(1))
+    if not ids:  # 新版 lockup
+        for seg in html.split('"lockupViewModel":')[1:]:
+            c = re.search(r'"contentId":"([\w-]{11})"', seg)
+            if c and c.group(1) not in ids:
+                ids.append(c.group(1))
+    return ids
+
+
+def video_info(vid):
+    """影片頁的標題與發布時間（RSS 沒涵蓋的影片才用）。"""
+    html = get("https://www.youtube.com/watch?v=%s&hl=zh-TW" % vid)
+    d = re.search(r'"(?:publishDate|uploadDate)":"([^"]+)"', html) or re.search(r'itemprop="(?:datePublished|uploadDate)" content="([^"]+)"', html)
+    t = re.search(r'<meta name="title" content="([^"]*)"', html) or re.search(r'"title":"([^"]+)","lengthSeconds"', html)
+    return {"id": vid, "title": (t.group(1) if t else ""), "published": d.group(1) if d else ""}
 
 
 def main():
@@ -77,16 +101,29 @@ def main():
             picked.append(min(hit, key=lambda x: len(x[0])))       # 名稱最接近者
     if not picked:                                                 # 頁面讀不到時沿用上次的清單 ID
         picked = [(p["title"], p["id"]) for p in old.get("playlists", [])]
+    # 頻道最新 15 支上傳（含發布時間）＋ 兩個清單的影片 ID，交集中最新者即為首頁影片
+    try:
+        cid = re.search(r'channel_id=(UC[\w-]{22})', get(CHANNEL + "?hl=zh-TW")).group(1)
+        uploads = {v["id"]: v for v in feed("https://www.youtube.com/feeds/videos.xml?channel_id=" + cid)}
+    except Exception as e:  # noqa: BLE001
+        print("  頻道 RSS 讀取失敗：", e); uploads = {}
     vids = []
     for title, pid in picked:
         try:
-            ft, items = feed(pid)
-            for v in items:
-                v["playlist"] = title
-            vids += items
-            print("  %s（%s）：%d 支" % (title, pid, len(items)))
+            ids = playlist_ids(pid)
         except Exception as e:  # noqa: BLE001
-            print("  %s 讀取失敗：%s" % (title, e))
+            print("  %s 讀取失敗：%s" % (title, e)); continue
+        hit = [dict(uploads[i], playlist=title) for i in ids if i in uploads]
+        if not hit and ids:   # 近 15 支上傳都不在清單內：查清單頭尾各幾支影片的發布時間
+            for i in list(dict.fromkeys(ids[:3] + ids[-3:])):
+                try:
+                    v = video_info(i)
+                    if v["published"]:
+                        hit.append(dict(v, playlist=title))
+                except Exception as e:  # noqa: BLE001
+                    print("  影片 %s 讀取失敗：%s" % (i, e))
+        print("  %s（%s）：清單 %d 支，取得發布時間 %d 支" % (title, pid, len(ids), len(hit)))
+        vids += hit
     if not vids:
         print("沒有取得任何影片，保留既有檔案"); sys.exit(0 if old else 1)
     seen, uniq = set(), []
