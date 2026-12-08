@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T11:01:50+08:00",
+ "updated": "2026-12-08T16:12:15+08:00",
  "items": [
   {
    "key": "tw",
@@ -10,10 +10,10 @@
    "country": "台灣",
    "exchange": "TWSE",
    "currency": "TWD",
-   "price": 17.25,
-   "change": -0.15,
-   "change_pct": -0.86,
-   "asof": "2026-12-07"
+   "price": 17.5,
+   "change": 0.25,
+   "change_pct": 1.45,
+   "asof": "2026-12-08"
   },
   {
    "key": "tw2",
@@ -24,10 +24,10 @@
    "country": "台灣",
    "exchange": "TWSE",
    "currency": "TWD",
-   "price": 13.1,
-   "change": -0.4,
-   "change_pct": -2.96,
-   "asof": "2026-12-07"
+   "price": 13.75,
+   "change": 0.65,
+   "change_pct": 4.96,
+   "asof": "2026-12-08"
   },
   {
    "key": "tw3",
@@ -38,10 +38,10 @@
    "country": "台灣",
    "exchange": "TWSE",
    "currency": "TWD",
-   "price": 5.51,
-   "change": -0.18,
-   "change_pct": -3.16,
-   "asof": "2026-12-07"
+   "price": 5.53,
+   "change": 0.02,
+   "change_pct": 0.36,
+   "asof": "2026-12-08"
   },
   {
    "key": "cn",
@@ -52,10 +52,10 @@
    "country": "中國",
    "exchange": "上交所",
    "currency": "CNY",
-   "price": 6.14,
-   "change": 0.05,
-   "change_pct": 0.82,
-   "asof": "2026-12-07"
+   "price": 6.08,
+   "change": -0.06,
+   "change_pct": -0.98,
+   "asof": "2026-12-08"
   },
   {
    "key": "cn2",
@@ -66,10 +66,10 @@
    "country": "中國",
    "exchange": "深交所",
    "currency": "CNY",
-   "price": 1.78,
-   "change": -0.02,
-   "change_pct": -1.11,
-   "asof": "2026-12-07"
+   "price": 1.8,
+   "change": 0.02,
+   "change_pct": 1.12,
+   "asof": "2026-12-08"
   },
   {
    "key": "cn3",
@@ -80,10 +80,10 @@
    "country": "中國",
    "exchange": "深交所",
    "currency": "CNY",
-   "price": 3.27,
-   "change": 0.04,
-   "change_pct": 1.24,
-   "asof": "2026-12-07"
+   "price": 3.33,
+   "change": 0.06,
+   "change_pct": 1.83,
+   "asof": "2026-12-08"
   },
   {
    "key": "jpkr",
@@ -94,10 +94,10 @@
    "country": "日本",
    "exchange": "東證",
    "currency": "JPY",
-   "price": 697.7,
-   "change": 14.0,
-   "change_pct": 2.05,
-   "asof": "2026-12-07"
+   "price": 695.2,
+   "change": -2.5,
+   "change_pct": -0.36,
+   "asof": "2026-12-08"
   },
   {
    "key": "jpkr2",
@@ -108,10 +108,10 @@
    "country": "日本",
    "exchange": "東證",
    "currency": "JPY",
-   "price": 1863.5,
-   "change": 20.5,
-   "change_pct": 1.11,
-   "asof": "2026-12-07"
+   "price": 1851.5,
+   "change": -12.0,
+   "change_pct": -0.64,
+   "asof": "2026-12-08"
   },
   {
    "key": "jpkr3",
@@ -122,10 +122,10 @@
    "country": "韓國",
    "exchange": "KRX",
    "currency": "KRW",
-   "price": 267000.0,
-   "change": 6500.0,
-   "change_pct": 2.5,
-   "asof": "2026-12-07"
+   "price": 289500.0,
+   "change": 22500.0,
+   "change_pct": 8.43,
+   "asof": "2026-12-08"
   },
   {
    "key": "us",
@@ -192,9 +192,9 @@
    "country": "德國",
    "exchange": "XETRA",
    "currency": "EUR",
-   "price": 11.17,
-   "change": -0.08,
-   "change_pct": -0.71,
+   "price": 11.16,
+   "change": -0.09,
+   "change_pct": -0.8,
    "asof": "2026-12-07"
   },
   {
@@ -220,10 +220,10 @@
    "country": "越南",
    "exchange": "HOSE",
    "currency": "VND",
-   "price": 20100.0,
-   "change": 100.0,
-   "change_pct": 0.5,
-   "asof": "2026-12-07"
+   "price": 19700.0,
+   "change": -400.0,
+   "change_pct": -1.99,
+   "asof": "2026-12-08"
   },
   {
    "key": "sea2",
