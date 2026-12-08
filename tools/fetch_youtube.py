@@ -72,21 +72,38 @@ def rel_texts(html):
     return out
 
 
-def playlist_ids(pid):
-    """播放清單頁上的影片 ID（依清單順序，最多約 100 支）。播放清單 RSS 只給前 15 支，週報清單是舊的在前，所以改讀頁面。"""
-    html = get("https://www.youtube.com/playlist?list=%s&hl=zh-TW" % pid)
-    ids = []
-    for m in re.finditer(r'"(?:playlistVideoRenderer|playlistPanelVideoRenderer)":\{"videoId":"([\w-]{11})"', html):
+def _ids_from(text, ids):
+    for m in re.finditer(r'"(?:playlistVideoRenderer|playlistPanelVideoRenderer)":\{"videoId":"([\w-]{11})"', text):
         if m.group(1) not in ids:
             ids.append(m.group(1))
-    if not ids:  # 新版 lockup
-        for seg in html.split('"lockupViewModel":')[1:]:
-            c = re.search(r'"contentId":"([\w-]{11})"', seg)
-            if c and c.group(1) not in ids:
-                ids.append(c.group(1))
+    for seg in text.split('"lockupViewModel":')[1:]:
+        c = re.search(r'"contentId":"([\w-]{11})"', seg)
+        if c and c.group(1) not in ids:
+            ids.append(c.group(1))
+
+
+def playlist_ids(pid):
+    """播放清單全部影片 ID（依清單順序）。頁面一次只給 100 支，其餘以 continuation 逐頁讀取；
+    兩個清單都是舊片在前，新片在最後，所以一定要讀完整份。"""
+    html = get("https://www.youtube.com/playlist?list=%s&hl=zh-TW" % pid)
+    ids = []
+    _ids_from(html, ids)
+    key = re.search(r'"INNERTUBE_API_KEY":"([^"]+)"', html)
+    ver = re.search(r'"INNERTUBE_CONTEXT_CLIENT_VERSION":"([^"]+)"', html)
+    tok = re.search(r'"continuationCommand":\{"token":"([^"]+)"', html)
+    pages = 0
+    while key and ver and tok and pages < 30:
+        body = json.dumps({"context": {"client": {"clientName": "WEB", "clientVersion": ver.group(1), "hl": "zh-TW", "gl": "TW"}},
+                           "continuation": tok.group(1)}).encode()
+        req = urllib.request.Request("https://www.youtube.com/youtubei/v1/browse?key=" + key.group(1) + "&prettyPrint=false",
+                                     data=body, headers=dict(UA, **{"Content-Type": "application/json"}))
+        text = urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace")
+        n = len(ids); _ids_from(text, ids); pages += 1
+        tok = re.search(r'"continuationCommand":\{"token":"([^"]+)"', text)
+        if len(ids) == n:
+            break
     if os.environ.get("YT_DEBUG"):
-        rt = rel_texts(html)
-        print("  [%s] 前 3：%s ／ 後 3：%s；含 continuation：%s" % (pid, rt[:3], rt[-3:], "continuationCommand" in html or "continuationItemRenderer" in html))
+        print("  [%s] 共 %d 支（續頁 %d 次），最後 3 支：%s" % (pid, len(ids), pages, ids[-3:]))
     return ids
 
 
