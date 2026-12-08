@@ -2,12 +2,12 @@
  "channel": "https://www.youtube.com/@steeltrending",
  "playlists": [
   {
-   "title": "從這裡開始｜鋼鐵潮流精選",
-   "id": "PLMiYonEgeD-0"
-  },
-  {
    "title": "鋼鐵週報",
    "id": "PLZOwlAtqtRsH7S_3CCGqZrwUDUSj-B3d2"
+  },
+  {
+   "title": "產業新聞",
+   "id": "PLZOwlAtqtRsF3cF8SJ-s9U5WAH3DrGvJO"
   }
  ],
  "latest": {
@@ -36,5 +36,5 @@
    "playlist": "鋼鐵週報"
   }
  ],
- "updated": "2026-12-08T11:08:21+08:00"
+ "updated": "2026-12-08T11:15:14+08:00"
 }
