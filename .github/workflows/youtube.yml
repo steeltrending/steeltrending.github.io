@@ -2,9 +2,14 @@ name: 更新首頁最新影片
 
 on:
   schedule:
-    # 每 3 小時檢查一次頻道播放清單
-    - cron: "17 */3 * * *"
+    # 每天台北時間 19:10（UTC 11:10）檢查一次頻道播放清單
+    - cron: "10 11 * * *"
   workflow_dispatch:
+    inputs:
+      debug:
+        description: "輸出播放清單頁診斷資訊"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -20,6 +25,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/fetch_youtube.py
+        env:
+          YT_DEBUG: ${{ github.event.inputs.debug }}
       - name: 提交更新
         run: |
           git config user.name "steeltrending"

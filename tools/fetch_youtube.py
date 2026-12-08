@@ -31,9 +31,10 @@ def playlists():
     """回傳 {清單名稱: 清單ID}（頻道播放清單頁的 ytInitialData）。"""
     html = get(CHANNEL + "/playlists?hl=zh-TW")
     found = {}
-    if not re.search(r'"contentId":"PL|"playlistId":"PL', html):    # 診斷：頁面結構變了時看得到線索
-        print("  播放清單頁長度 %d，PL 出現 %d 次，channelId：%s" % (len(html), html.count("PL"), ",".join(sorted(set(re.findall(r'"(UC[\w-]{22})"', html)))[:3])))
-        i = html.find("PL"); print("  片段：", html[max(0, i - 200):i + 300].replace("\n", " ") if i >= 0 else html[:500])
+    if os.environ.get("YT_DEBUG"):
+        print("  頁面長度 %d" % len(html))
+        for m in list(re.finditer(r'PL[\w-]{16,40}', html))[:4]:
+            print("  片段：", html[max(0, m.start() - 150):m.start() + 700])
     # 新版 lockupViewModel：contentId 之後不遠處是標題
     for m in re.finditer(r'"contentId":"((?:PL|OL)[\w-]+)"', html):
         seg = html[m.end():m.end() + 4000]
