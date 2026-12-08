@@ -61,6 +61,17 @@ def feed(url):
     return out
 
 
+def rel_texts(html):
+    """播放清單頁每支影片的相對上架時間文字（如「3 週前」），依清單順序。"""
+    out = []
+    for seg in re.split(r'"(?:playlistVideoRenderer|lockupViewModel)":', html)[1:]:
+        v = re.search(r'"(?:videoId|contentId)":"([\w-]{11})"', seg)
+        t = re.search(r'(\d+\s*(?:秒|分鐘|小時|天|週|個月|年)前)', seg[:6000])
+        if v:
+            out.append((v.group(1), t.group(1) if t else ""))
+    return out
+
+
 def playlist_ids(pid):
     """播放清單頁上的影片 ID（依清單順序，最多約 100 支）。播放清單 RSS 只給前 15 支，週報清單是舊的在前，所以改讀頁面。"""
     html = get("https://www.youtube.com/playlist?list=%s&hl=zh-TW" % pid)
@@ -73,6 +84,9 @@ def playlist_ids(pid):
             c = re.search(r'"contentId":"([\w-]{11})"', seg)
             if c and c.group(1) not in ids:
                 ids.append(c.group(1))
+    if os.environ.get("YT_DEBUG"):
+        rt = rel_texts(html)
+        print("  [%s] 前 3：%s ／ 後 3：%s；含 continuation：%s" % (pid, rt[:3], rt[-3:], "continuationCommand" in html or "continuationItemRenderer" in html))
     return ids
 
 
@@ -105,6 +119,9 @@ def main():
     try:
         cid = re.search(r'channel_id=(UC[\w-]{22})', get(CHANNEL + "?hl=zh-TW")).group(1)
         uploads = {v["id"]: v for v in feed("https://www.youtube.com/feeds/videos.xml?channel_id=" + cid)}
+        if os.environ.get("YT_DEBUG"):
+            for v in list(uploads.values())[:15]:
+                print("  上傳：", v["published"][:10], v["id"], v["title"][:40])
     except Exception as e:  # noqa: BLE001
         print("  頻道 RSS 讀取失敗：", e); uploads = {}
     vids = []
