@@ -33,8 +33,11 @@ def playlists():
     found = {}
     if os.environ.get("YT_DEBUG"):
         print("  頁面長度 %d" % len(html))
-        for m in list(re.finditer(r'PL[\w-]{16,40}', html))[:4]:
-            print("  片段：", html[max(0, m.start() - 150):m.start() + 700])
+        print("  channelId：", sorted(set(re.findall(r'"(?:channelId|externalId|browseId)":"(UC[\w-]{22})"', html)))[:3])
+        print("  lockupViewModel %d、gridPlaylistRenderer %d、playlistId %d" % (html.count("lockupViewModel"), html.count("gridPlaylistRenderer"), html.count('"playlistId"')))
+        for w in WANT + ["週報"]:
+            for m in list(re.finditer(w, html))[:2]:
+                print("  [%s] 片段：" % w, html[max(0, m.start() - 600):m.start() + 200])
     # 新版 lockupViewModel：contentId 之後不遠處是標題
     for m in re.finditer(r'"contentId":"((?:PL|OL)[\w-]+)"', html):
         seg = html[m.end():m.end() + 4000]
