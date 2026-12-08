@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""首頁影片：從鋼鐵潮流 YouTube 頻道的「鋼鐵週報」「產業新聞」兩個播放清單，找出最新的一支影片，存成 data/youtube.json。
+"""首頁影片：從鋼鐵潮流 YouTube 頻道的「鋼鐵週報」「產業新聞」「中鋼與台灣鋼鐵股｜財報・盤價・下游鋼廠」三個播放清單，找出最新的一支影片，存成 data/youtube.json。
 
 由 .github/workflows/youtube.yml 每隔數小時執行；頻道上傳新片並加入播放清單後，首頁就會自動換成最新影片。
 做法：讀頻道「播放清單」頁找出兩個清單的 ID（清單改名或新增時自動跟上），再讀各清單的 RSS 取影片與發布時間。
@@ -16,7 +16,7 @@ import xml.etree.ElementTree as ET
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "youtube.json")
 CHANNEL = "https://www.youtube.com/@steeltrending"
-WANT = ["鋼鐵週報", "產業新聞"]          # 播放清單名稱（包含這些字即可）
+WANT = ["鋼鐵週報", "產業新聞", "中鋼與台灣鋼鐵股"]          # 播放清單名稱（包含這些字即可）
 TPE = dt.timezone(dt.timedelta(hours=8))
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
       "Accept-Language": "zh-TW,zh;q=0.9", "Cookie": "CONSENT=YES+cb; SOCS=CAI"}
