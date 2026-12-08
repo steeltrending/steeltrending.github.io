@@ -1,0 +1,34 @@
+name: 更新首頁最新影片
+
+on:
+  schedule:
+    # 每 3 小時檢查一次頻道播放清單
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/fetch_youtube.py
+      - name: 提交更新
+        run: |
+          git config user.name "steeltrending"
+          git config user.email "noreply@steeltrending.github.io"
+          git add data/youtube.json
+          if git diff --cached --quiet; then echo "沒有變動"; exit 0; fi
+          git commit -m "首頁最新影片自動更新 $(TZ=Asia/Taipei date '+%F %H:%M')"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin main && exit 0
+            sleep 5
+          done
+          exit 1
