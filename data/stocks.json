@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T08:02:16+08:00",
+ "updated": "2026-12-08T11:01:50+08:00",
  "items": [
   {
    "key": "tw",
@@ -192,9 +192,9 @@
    "country": "德國",
    "exchange": "XETRA",
    "currency": "EUR",
-   "price": 11.16,
-   "change": -0.09,
-   "change_pct": -0.8,
+   "price": 11.17,
+   "change": -0.08,
+   "change_pct": -0.71,
    "asof": "2026-12-07"
   },
   {
