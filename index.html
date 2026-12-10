@@ -45,7 +45,7 @@ a{color:#FF8A47}a:hover{color:#FFB07F}
   .t3-n{grid-area:n}.t3-v{grid-area:v;text-align:right}.t3-ch{grid-area:ch;text-align:right}.t3-sp{grid-area:sp;height:24px}.t3-w{grid-area:w;border:0;padding:0;margin:0}
 }
 </style>
-<style>.cz{display:flex;align-items:center;gap:12px;margin:14px 0 0;padding:12px 16px;border:1px solid #2A2F35;border-left:3px solid #FF6A1A;background:#15181B;font-size:16px;line-height:1.7;color:#E8E6E1}.cz[hidden]{display:none}.cz img{flex:none;width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #FF6A1A}.cz b{color:#FF8A47;font-weight:900}@media (max-width:640px){.cz{font-size:15px;padding:10px 12px}}</style>
+<style>.dt-row{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}.dt-row h2{flex:none}.cz{flex:1 1 260px;min-width:0;display:flex;align-items:center;gap:10px;margin:0;padding:8px 12px;border:1px solid #2A2F35;border-left:3px solid #FF6A1A;background:#15181B;font-size:14px;line-height:1.6;color:#E8E6E1}.cz[hidden]{display:none}.cz img{flex:none;width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid #FF6A1A}.cz b{color:#FF8A47;font-weight:900}</style>
 <style>.cn{border:1px solid #2A2F35;background:#15181B;padding:14px 18px 6px}.cn-hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid #2A2F35}.cn-hd h2{margin:0;font-size:16px;font-weight:900}.cn-hd h2 a{color:#E8E6E1;text-decoration:none}.cn-hd h2 a:hover{color:#FF8A47}.cn-lb{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;color:#9AA0A6}.cn-more{margin-left:auto;font-size:13px;color:#FF8A47;text-decoration:none}.cn-more:hover{text-decoration:underline}.cn-list{margin:0;padding:0;list-style:none}.cn-list li{border-top:1px solid #22262B}.cn-list li:first-child{border-top:0}.cn-list a{display:grid;grid-template-columns:3.2em 1fr;gap:12px;padding:10px 0;text-decoration:none;color:#E8E6E1}.cn-list a:hover .cn-t{color:#FF8A47}.cn-d{font-family:'IBM Plex Mono',monospace;font-size:13px;color:#FF6A1A;padding-top:2px}.cn-t{font-size:15px;line-height:1.65;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.cn-s{display:block;margin-top:2px;font-size:12px;color:#9AA0A6}@media (max-width:640px){.cn{padding:12px 14px 4px}.cn-t{font-size:14px}}</style>
 <style>.hero-ttl{display:flex;align-items:flex-end;gap:24px 28px;flex-wrap:wrap}.sq{margin:0;flex:1 1 170px;max-width:340px;border-left:2px solid #FF6A1A;padding:2px 0 4px 18px}.sq-t{margin:0;font-size:clamp(16px,1.5vw,18px);line-height:1.75;color:#E8E6E1;font-weight:500}.sq-o{margin:8px 0 0;font-size:13px;line-height:1.6;color:#9AA0A6;font-style:italic}.sq-by{margin:10px 0 0;font-size:13px;line-height:1.6;color:#FF8A47}@media (max-width:640px){.sq{max-width:none}.sq-t{font-size:17px}}@media (min-width:700px) and (max-width:1180px){.sq-o{display:none}}
 html{scroll-behavior:smooth}#stock-rows a:hover,#stocks-title a:hover{color:#FF8A47 !important}
@@ -124,7 +124,11 @@ Facebook 粉專</a>
 <div id="daily" class="h-o3" aria-labelledby="daily-title" style="display: flex; flex-direction: column; gap: 0; scroll-margin-top: 16px; align-self: stretch">
 <div style="display: flex; flex-direction: column; gap: 12px; padding: 0 0 16px 0">
 <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.24em; color: #FF6A1A">01 · DAILY BRIEF</p>
+<div class="dt-row">
 <h2 id="daily-title" style="margin: 0; font-size: 20px; font-weight: 700">每日鋼鐵速報</h2>
+<!-- 程子短評：每日隨速報更新（data/report/<速報日期>/comment.txt，一行文字） -->
+<p id="brief-comment" class="cz" hidden><img src="assets/mascot.jpg" alt="" width="36" height="36"><span><b>程子：</b>「<span id="cz-t"></span>」</span></p>
+</div>
 </div>
 <figure id="brief-card" style="margin: 0; border: 1px solid #2A2F35; background: #121417; display: flex; flex-direction: column">
 <a id="brief-link" href="data/steel_social.jpg" title="點擊放大" aria-label="放大檢視今日速報圖卡" style="display: block; cursor: zoom-in">
@@ -133,8 +137,6 @@ Facebook 粉專</a>
 <p id="brief-missing" hidden style="margin: 0; padding: 120px 24px; text-align: center; color: #9AA0A6; font-size: 15px">今日圖卡準備中，請稍後再來看看。</p>
 <figcaption style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; border-top: 1px solid #2A2F35; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #9AA0A6"><span>TODAY'S BRIEF · 點圖放大</span><span id="brief-date">—</span></figcaption>
 </figure>
-<!-- 程子短評：每日隨速報更新（data/report/<速報日期>/comment.txt，一行文字） -->
-<p id="brief-comment" class="cz" hidden><img src="assets/mascot.jpg" alt="" width="36" height="36"><span><b>程子：</b>「<span id="cz-t"></span>」</span></p>
 <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 16px">
 <a href="https://www.youtube.com/@steeltrending/community" style="display: inline-flex; align-items: center; gap: 10px; background: #FF6A1A; color: #0F1113; text-decoration: none; font-weight: 700; padding: 14px 22px; flex: 1; min-width: 200px; justify-content: center">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6"></path><path d="M8 13h8M8 17h5"></path></svg>
