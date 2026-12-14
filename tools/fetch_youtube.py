@@ -164,8 +164,11 @@ def main():
     for v in sorted(vids, key=lambda v: v["published"] or "", reverse=True):
         if v["id"] not in seen:
             seen.add(v["id"]); uniq.append(v)
+    # 首頁左側固定放「鋼鐵週報」最新一支；右側放其他清單的最新影片（避免兩邊同一支）
+    weekly = next((v for v in uniq if "鋼鐵週報" in (v.get("playlist") or "")), None)
+    latest = next((v for v in uniq if not weekly or v["id"] != weekly["id"]), uniq[0])
     data = {"channel": CHANNEL, "playlists": [{"title": t, "id": i} for t, i in picked],
-            "latest": uniq[0], "items": uniq[:8]}
+            "latest": latest, "weekly": weekly, "items": uniq[:8]}
     if {k: v for k, v in old.items() if k != "updated"} == data:
         print("沒有新影片"); return
     data["updated"] = dt.datetime.now(TPE).replace(microsecond=0).isoformat()
