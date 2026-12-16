@@ -1,9 +1,6 @@
 {
- "updated": "2026-12-16T11:48:18+08:00",
- "sea_errors": [
-  "Vietcap: Expecting value: line 3 column 1 (char 4)",
-  "TCBS: Expecting value: line 1 column 1 (char 0)"
- ],
+ "updated": "2026-12-16T12:51:43+08:00",
+ "sea_errors": [],
  "report": [
   "中鋼: 231 筆，最新 2026-12-15（Yahoo Finance 2002.TW）",
   "中鴻: 231 筆，最新 2026-12-15（Yahoo Finance 2014.TW）",
@@ -20,7 +17,7 @@
   "ArcelorMittal: 240 筆，最新 2026-12-15（Yahoo Finance MT）",
   "thyssenkrupp: 245 筆，最新 2026-12-15（Yahoo Finance TKA.DE）",
   "voestalpine: 244 筆，最新 2026-12-15（Yahoo Finance VOE.VI）",
-  "Hoa Phat Group: 235 筆，最新 2026-12-15（KB Securities）",
+  "Hoa Phat Group: 235 筆，最新 2026-12-15（Vietcap）",
   "Krakatau Steel: 234 筆，最新 2026-12-15（Yahoo Finance KRAS.JK）",
   "Ann Joo Resources: 239 筆，最新 2026-12-15（Yahoo Finance 6556.KL）",
   "Tata Steel: 241 筆，最新 2026-12-15（Yahoo Finance TATASTEEL.NS）",
