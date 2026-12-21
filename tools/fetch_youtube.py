@@ -149,7 +149,7 @@ def main():
             print("  %s 讀取失敗：%s" % (title, e)); continue
         hit = [dict(uploads[i], playlist=title) for i in ids if i in uploads]
         if not hit and ids:   # 近 15 支上傳都不在清單內：查清單頭尾各幾支影片的發布時間
-            for i in list(dict.fromkeys(ids[:3] + ids[-3:])):
+            for i in (ids if len(ids) <= 20 else list(dict.fromkeys(ids[:3] + ids[-3:]))):   # 小清單整份查
                 try:
                     v = video_info(i)
                     if v["published"]:
@@ -164,9 +164,10 @@ def main():
     for v in sorted(vids, key=lambda v: v["published"] or "", reverse=True):
         if v["id"] not in seen:
             seen.add(v["id"]); uniq.append(v)
-    # 首頁左側固定放「鋼鐵週報」最新一支；右側放其他清單的最新影片（避免兩邊同一支）
+    # 首頁左側固定放「鋼鐵週報」最新一支；右側固定放「中鋼與台灣鋼鐵股」清單最新一支
     weekly = next((v for v in uniq if "鋼鐵週報" in (v.get("playlist") or "")), None)
-    latest = next((v for v in uniq if not weekly or v["id"] != weekly["id"]), uniq[0])
+    csc = [v for v in vids if "中鋼與台灣鋼鐵股" in (v.get("playlist") or "")]     # 從 vids 找：同一支在多個清單時，去重後清單名稱會不同
+    latest = max(csc, key=lambda v: v["published"] or "") if csc else old.get("latest")   # 這次讀不到就沿用上次
     data = {"channel": CHANNEL, "playlists": [{"title": t, "id": i} for t, i in picked],
             "latest": latest, "weekly": weekly, "items": uniq[:8]}
     if {k: v for k, v in old.items() if k != "updated"} == data:
