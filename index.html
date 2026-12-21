@@ -744,9 +744,9 @@ window.addEventListener('load', function () {
     fig.hidden = false;
   }
   fetch('data/youtube.json?ts=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
-    var L = document.getElementById('yt-latest');
-    if (d.latest) document.getElementById('yt-pl').textContent = d.latest.playlist || '';
-    fill(L, d.latest, function (k) { return document.getElementById({ th: 'yt-th', t: 'yt-t', d: 'yt-d', play: 'yt-play', fr: 'yt-fr' }[k]); });
+    var L = document.getElementById('yt-latest'), other = d.latest && !(d.weekly && d.latest.id === d.weekly.id) ? d.latest : null;    // 同一支週報只放一次
+    if (other) document.getElementById('yt-pl').textContent = other.playlist || '';
+    fill(L, other, function (k) { return document.getElementById({ th: 'yt-th', t: 'yt-t', d: 'yt-d', play: 'yt-play', fr: 'yt-fr' }[k]); });
     var W = document.getElementById('yt-weekly'), wl = (d.playlists || []).filter(function (p) { return /鋼鐵週報/.test(p.title); })[0];
     if (wl) W.querySelector('[data-r=list]').href = 'https://www.youtube.com/playlist?list=' + encodeURIComponent(wl.id);
     else W.querySelector('[data-r=list]').href = 'https://www.youtube.com/@steeltrending';
