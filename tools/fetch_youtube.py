@@ -79,10 +79,10 @@ def _items_from(text, items):
     """播放清單頁（或續頁 JSON）中每支影片的 ID、標題、相對上架時間（例「5 天前」→ 5 天）。"""
     seen = {it["id"] for it in items}
     for seg in re.split(r'"(?:playlistVideoRenderer|lockupViewModel)":', text)[1:]:
-        v = re.search(r'^\{"videoId":"([\w-]{11})"', seg) or re.search(r'"contentId":"([\w-]{11})"', seg[:3000])
+        v = re.search(r'^\{"videoId":"([\w-]{11})"', seg) or re.search(r'"contentId":"([\w-]{11})"', seg) or re.search(r'"videoId":"([\w-]{11})"', seg)
         if not v or v.group(1) in seen:
             continue
-        head = seg[:8000]
+        head = seg[:20000]
         t = re.search(r'"title":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"', head) or re.search(r'"title":\{"content":"((?:[^"\\]|\\.)*)"', head)
         a = re.search(r'(\d+)\s*(秒|分鐘|小時|天|週|個月|年)前', head)
         try:
@@ -130,6 +130,10 @@ def playlist_ids(pid):
             break
     if os.environ.get("YT_DEBUG"):
         print("  [%s] 共 %d 支（續頁 %d 次），最後 3 支：%s" % (pid, len(ids), pages, [(i["id"], i["title"][:20], i["ago"]) for i in items[-3:]]))
+        if not items:
+            i = html.find('"playlistVideoRenderer"'); j = html.find('"lockupViewModel"')
+            k = i if i >= 0 else j
+            print("  [樣本] pvr=%d lockup=%d：%s" % (html.count('"playlistVideoRenderer"'), html.count('"lockupViewModel"'), html[k:k + 2500] if k >= 0 else "無"))
     PL_ITEMS[pid] = items
     return ids
 
