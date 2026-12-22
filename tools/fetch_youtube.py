@@ -72,6 +72,27 @@ def rel_texts(html):
     return out
 
 
+AGO = {"秒": 1 / 86400, "分鐘": 1 / 1440, "小時": 1 / 24, "天": 1, "週": 7, "個月": 30, "年": 365}
+
+
+def _items_from(text, items):
+    """播放清單頁（或續頁 JSON）中每支影片的 ID、標題、相對上架時間（例「5 天前」→ 5 天）。"""
+    seen = {it["id"] for it in items}
+    for seg in re.split(r'"(?:playlistVideoRenderer|lockupViewModel)":', text)[1:]:
+        v = re.search(r'^\{"videoId":"([\w-]{11})"', seg) or re.search(r'"contentId":"([\w-]{11})"', seg[:3000])
+        if not v or v.group(1) in seen:
+            continue
+        head = seg[:8000]
+        t = re.search(r'"title":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"', head) or re.search(r'"title":\{"content":"((?:[^"\\]|\\.)*)"', head)
+        a = re.search(r'(\d+)\s*(秒|分鐘|小時|天|週|個月|年)前', head)
+        try:
+            title = json.loads('"%s"' % t.group(1)) if t else ""
+        except Exception:  # noqa: BLE001
+            title = t.group(1) if t else ""
+        items.append({"id": v.group(1), "title": title, "ago": int(a.group(1)) * AGO[a.group(2)] if a else None})
+        seen.add(v.group(1))
+
+
 def _ids_from(text, ids):
     for m in re.finditer(r'"(?:playlistVideoRenderer|playlistPanelVideoRenderer)":\{"videoId":"([\w-]{11})"', text):
         if m.group(1) not in ids:
@@ -82,12 +103,17 @@ def _ids_from(text, ids):
             ids.append(c.group(1))
 
 
+PL_ITEMS = {}
+
+
 def playlist_ids(pid):
     """播放清單全部影片 ID（依清單順序）。頁面一次只給 100 支，其餘以 continuation 逐頁讀取；
     兩個清單都是舊片在前，新片在最後，所以一定要讀完整份。"""
     html = get("https://www.youtube.com/playlist?list=%s&hl=zh-TW" % pid)
     ids = []
     _ids_from(html, ids)
+    items = []
+    _items_from(html, items)
     key = re.search(r'"INNERTUBE_API_KEY":"([^"]+)"', html)
     ver = re.search(r'"INNERTUBE_CONTEXT_CLIENT_VERSION":"([^"]+)"', html)
     tok = re.search(r'"continuationCommand":\{"token":"([^"]+)"', html)
@@ -98,12 +124,13 @@ def playlist_ids(pid):
         req = urllib.request.Request("https://www.youtube.com/youtubei/v1/browse?key=" + key.group(1) + "&prettyPrint=false",
                                      data=body, headers=dict(UA, **{"Content-Type": "application/json"}))
         text = urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace")
-        n = len(ids); _ids_from(text, ids); pages += 1
+        n = len(ids); _ids_from(text, ids); _items_from(text, items); pages += 1
         tok = re.search(r'"continuationCommand":\{"token":"([^"]+)"', text)
         if len(ids) == n:
             break
     if os.environ.get("YT_DEBUG"):
-        print("  [%s] 共 %d 支（續頁 %d 次），最後 3 支：%s" % (pid, len(ids), pages, ids[-3:]))
+        print("  [%s] 共 %d 支（續頁 %d 次），最後 3 支：%s" % (pid, len(ids), pages, [(i["id"], i["title"][:20], i["ago"]) for i in items[-3:]]))
+    PL_ITEMS[pid] = items
     return ids
 
 
@@ -148,6 +175,16 @@ def main():
         except Exception as e:  # noqa: BLE001
             print("  %s 讀取失敗：%s" % (title, e)); continue
         hit = [dict(uploads[i], playlist=title) for i in ids if i in uploads]
+        # 不在近 15 支上傳（每日 Shorts 會把週報擠出 RSS）：用清單頁的「N 天前」推算上架日期
+        now = dt.datetime.now(dt.timezone.utc)
+        have = {h["id"] for h in hit}
+        for it in PL_ITEMS.get(pid, []):
+            if it["id"] not in have and it["ago"] is not None and it["title"]:
+                hit.append({"id": it["id"], "title": it["title"], "playlist": title, "approx": True,
+                            "published": (now - dt.timedelta(days=it["ago"])).replace(microsecond=0).isoformat()})
+        if not any(not h.get("approx") for h in hit) and not any(h.get("approx") for h in hit) and PL_ITEMS.get(pid):
+            last = PL_ITEMS[pid][-1]      # 都查不到時間：清單是舊片在前，取最後一支
+            hit.append({"id": last["id"], "title": last["title"], "playlist": title, "published": ""})
         if not hit and ids:   # 近 15 支上傳都不在清單內：查清單頭尾各幾支影片的發布時間
             for i in (ids if len(ids) <= 20 else list(dict.fromkeys(ids[:3] + ids[-3:]))):   # 小清單整份查
                 try:
