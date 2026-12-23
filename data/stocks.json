@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T23:52:39+08:00",
+ "updated": "2026-12-24T01:34:53+08:00",
  "items": [
   {
    "key": "tw",
@@ -192,10 +192,10 @@
    "country": "德國",
    "exchange": "XETRA",
    "currency": "EUR",
-   "price": 10.57,
-   "change": 0.22,
-   "change_pct": 2.13,
-   "asof": "2026-12-22"
+   "price": 10.74,
+   "change": 0.17,
+   "change_pct": 1.61,
+   "asof": "2026-12-23"
   },
   {
    "key": "eu3",
@@ -206,10 +206,10 @@
    "country": "奧地利",
    "exchange": "維也納證交所",
    "currency": "EUR",
-   "price": 34.58,
-   "change": 0.4,
-   "change_pct": 1.17,
-   "asof": "2026-12-22"
+   "price": 34.84,
+   "change": 0.26,
+   "change_pct": 0.75,
+   "asof": "2026-12-23"
   },
   {
    "key": "sea",
