@@ -1,9 +1,6 @@
 {
- "updated": "2026-12-25T01:27:18+08:00",
- "sea_errors": [
-  "Vietcap: Expecting value: line 3 column 1 (char 4)",
-  "TCBS: Expecting value: line 1 column 1 (char 0)"
- ],
+ "updated": "2026-12-25T11:07:31+08:00",
+ "sea_errors": [],
  "report": [
   "中鋼: 238 筆，最新 2026-12-24（Yahoo Finance 2002.TW）",
   "中鴻: 238 筆，最新 2026-12-24（Yahoo Finance 2014.TW）",
@@ -14,13 +11,13 @@
   "日本製鐵: 238 筆，最新 2026-12-24（Yahoo Finance 5401.T）",
   "JFE Holdings: 238 筆，最新 2026-12-24（Yahoo Finance 5411.T）",
   "POSCO Holdings: 241 筆，最新 2026-12-24（Yahoo Finance 005490.KS）",
-  "Nucor: 246 筆，最新 2026-12-23（Yahoo Finance NUE）",
-  "Steel Dynamics: 246 筆，最新 2026-12-23（Yahoo Finance STLD）",
-  "Cleveland-Cliffs: 246 筆，最新 2026-12-23（Yahoo Finance CLF）",
-  "ArcelorMittal: 246 筆，最新 2026-12-23（Yahoo Finance MT）",
+  "Nucor: 247 筆，最新 2026-12-24（Yahoo Finance NUE）",
+  "Steel Dynamics: 247 筆，最新 2026-12-24（Yahoo Finance STLD）",
+  "Cleveland-Cliffs: 247 筆，最新 2026-12-24（Yahoo Finance CLF）",
+  "ArcelorMittal: 247 筆，最新 2026-12-24（Yahoo Finance MT）",
   "thyssenkrupp: 251 筆，最新 2026-12-23（Yahoo Finance TKA.DE）",
   "voestalpine: 250 筆，最新 2026-12-23（Yahoo Finance VOE.VI）",
-  "Hoa Phat Group: 242 筆，最新 2026-12-24（KB Securities）",
+  "Hoa Phat Group: 242 筆，最新 2026-12-24（Vietcap）",
   "Krakatau Steel: 240 筆，最新 2026-12-23（Yahoo Finance KRAS.JK）",
   "Ann Joo Resources: 246 筆，最新 2026-12-24（Yahoo Finance 6556.KL）",
   "Tata Steel: 248 筆，最新 2026-12-24（Yahoo Finance TATASTEEL.NS）",
