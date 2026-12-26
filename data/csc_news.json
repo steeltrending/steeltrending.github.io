@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-25T09:21:29+08:00",
+ "updated": "2026-12-26T09:21:40+08:00",
  "count": 85,
  "items": [
   {
    "date": "2026-12-21",
    "text": "中鋼1月、Q1開平高盤汽車料漲最多。",
    "source": "自由財經",
-   "repeats": 0,
-   "last_seen": null,
+   "repeats": 1,
+   "last_seen": "2026-12-26",
    "report": "day.html?d=2026-12-21"
   },
   {
@@ -70,16 +70,16 @@
    "date": "2026-12-09",
    "text": "中鋼提反傾銷申請財部12/7起調查韓中特定冷軋扁軋鋼品。",
    "source": "中央社",
-   "repeats": 9,
-   "last_seen": "2026-12-25",
+   "repeats": 11,
+   "last_seen": "2026-12-26",
    "report": "day.html?d=2026-12-09"
   },
   {
    "date": "2026-12-09",
    "text": "中鋼今開明年1月和第1季盤價以平高盤定調。",
    "source": "經濟日報",
-   "repeats": 0,
-   "last_seen": null,
+   "repeats": 1,
+   "last_seen": "2026-12-26",
    "report": "day.html?d=2026-12-09"
   },
   {
