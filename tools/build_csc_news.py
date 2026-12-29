@@ -94,6 +94,14 @@ def event_key(s):
 
 
 def _event_key(s):
+    # 法說會、自結損益要在「X 月盤價／營收」之前判斷：這類新聞常順帶提到營收或盤價，
+    # 以前會被併進「X 月營收」而被當成重複報導（例：12/10 法說會、12/23 公告 11 月自結損益）
+    if "法說" in s[:40]:
+        return "earnings-call"
+    m = re.search(MONTH + r"月(?:份)?(?:自結)?(?:合併)?(?:營收)?(?:及)?(?:稅前)?(?:損益|獲利|淨利|盈餘|EPS)", s)
+    if m or (re.search(r"自結|稅前淨利|稅後淨利|每股盈餘|EPS", s[:60]) and re.search(MONTH + r"月", s[:40])):
+        mm = m or re.search(MONTH + r"月", s[:40])
+        return "profit-" + mm.group(1)
     m = re.search(MONTH + r"月(?!\d)(?:份)?[^，。；\d]{0,10}?盤", s)
     if m:
         n = m.group(1)
