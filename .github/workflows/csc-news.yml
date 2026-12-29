@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - data/report/**
+      - data/csc_news_manual.json
       - tools/build_csc_news.py
       - .github/workflows/csc-news.yml
   schedule:
