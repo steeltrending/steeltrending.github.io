@@ -1,11 +1,6 @@
 {
- "updated": "2027-01-01T02:12:20+08:00",
- "sea_errors": [
-  "Vietcap: Expecting value: line 3 column 1 (char 4)",
-  "TCBS: Expecting value: line 1 column 1 (char 0)",
-  "KBS: HTTPSConnectionPool(host='kbbuddywts.kbsec.com.vn', port=443): Max retries exceeded with url: /iis-server/investment/stocks/HPG/data_day?sdate=01-01-2026&edate=01-01-2027 (Caused by ConnectTimeoutError(<HTTPSConnection(host='kbbuddywts.kbsec.com.vn', port=443) at 0x7f08097be870>, 'Connection to kbbuddywts.kbsec.com.vn timed out. (connect timeout=30)'))",
-  "VNDirect: HTTPSConnectionPool(host='finfo-api.vndirect.com.vn', port=443): Max retries exceeded with url: /v4/stock_prices?sort=date&q=code%3AHPG~date%3Agte%3A2026-01-01&size=400&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='finfo-api.vndirect.com.vn', port=443) at 0x7f080981e060>, 'Connection to finfo-api.vndirect.com.vn timed out. (connect timeout=30)'))"
- ],
+ "updated": "2027-01-01T11:49:19+08:00",
+ "sea_errors": [],
  "report": [
   "中鋼: 242 筆，最新 2026-12-31（Yahoo Finance 2002.TW）",
   "中鴻: 242 筆，最新 2026-12-31（Yahoo Finance 2014.TW）",
@@ -16,14 +11,13 @@
   "日本製鐵: 242 筆，最新 2026-12-30（Yahoo Finance 5401.T）",
   "JFE Holdings: 242 筆，最新 2026-12-30（Yahoo Finance 5411.T）",
   "POSCO Holdings: 244 筆，最新 2026-12-30（Yahoo Finance 005490.KS）",
-  "Nucor: 250 筆，最新 2026-12-30（Yahoo Finance NUE）",
-  "Steel Dynamics: 250 筆，最新 2026-12-30（Yahoo Finance STLD）",
-  "Cleveland-Cliffs: 250 筆，最新 2026-12-30（Yahoo Finance CLF）",
-  "ArcelorMittal: 250 筆，最新 2026-12-30（Yahoo Finance MT）",
+  "Nucor: 251 筆，最新 2026-12-31（Yahoo Finance NUE）",
+  "Steel Dynamics: 251 筆，最新 2026-12-31（Yahoo Finance STLD）",
+  "Cleveland-Cliffs: 251 筆，最新 2026-12-31（Yahoo Finance CLF）",
+  "ArcelorMittal: 251 筆，最新 2026-12-31（Yahoo Finance MT）",
   "thyssenkrupp: 254 筆，最新 2026-12-30（Yahoo Finance TKA.DE）",
   "voestalpine: 253 筆，最新 2026-12-30（Yahoo Finance VOE.VI）",
-  "Hoa Phat Group: 查無新資料，保留 247 筆",
-  "Hoa Phat Group: 247 筆，最新 2026-12-31（沿用）",
+  "Hoa Phat Group: 247 筆，最新 2026-12-31（Vietcap）",
   "Krakatau Steel: 243 筆，最新 2026-12-30（Yahoo Finance KRAS.JK）",
   "Ann Joo Resources: 250 筆，最新 2026-12-31（Yahoo Finance 6556.KL）",
   "Tata Steel: 252 筆，最新 2026-12-31（Yahoo Finance TATASTEEL.NS）",
