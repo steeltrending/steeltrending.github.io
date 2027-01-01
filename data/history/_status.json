@@ -1,6 +1,11 @@
 {
- "updated": "2027-01-02T00:48:51+08:00",
- "sea_errors": [],
+ "updated": "2027-01-02T02:32:06+08:00",
+ "sea_errors": [
+  "Vietcap: Expecting value: line 3 column 1 (char 4)",
+  "TCBS: Expecting value: line 1 column 1 (char 0)",
+  "KBS: HTTPSConnectionPool(host='kbbuddywts.kbsec.com.vn', port=443): Max retries exceeded with url: /iis-server/investment/stocks/HPG/data_day?sdate=01-01-2026&edate=02-01-2027 (Caused by ConnectTimeoutError(<HTTPSConnection(host='kbbuddywts.kbsec.com.vn', port=443) at 0x7f2f11a0f6b0>, 'Connection to kbbuddywts.kbsec.com.vn timed out. (connect timeout=30)'))",
+  "VNDirect: HTTPSConnectionPool(host='finfo-api.vndirect.com.vn', port=443): Max retries exceeded with url: /v4/stock_prices?sort=date&q=code%3AHPG~date%3Agte%3A2026-01-01&size=400&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='finfo-api.vndirect.com.vn', port=443) at 0x7f2f11a164e0>, 'Connection to finfo-api.vndirect.com.vn timed out. (connect timeout=30)'))"
+ ],
  "report": [
   "中鋼: 242 筆，最新 2026-12-31（Yahoo Finance 2002.TW）",
   "中鴻: 242 筆，最新 2026-12-31（Yahoo Finance 2014.TW）",
@@ -17,7 +22,8 @@
   "ArcelorMittal: 251 筆，最新 2026-12-31（Yahoo Finance MT）",
   "thyssenkrupp: 254 筆，最新 2026-12-30（Yahoo Finance TKA.DE）",
   "voestalpine: 253 筆，最新 2026-12-30（Yahoo Finance VOE.VI）",
-  "Hoa Phat Group: 247 筆，最新 2026-12-31（Vietcap）",
+  "Hoa Phat Group: 查無新資料，保留 247 筆",
+  "Hoa Phat Group: 247 筆，最新 2026-12-31（沿用）",
   "Krakatau Steel: 243 筆，最新 2026-12-30（Yahoo Finance KRAS.JK）",
   "Ann Joo Resources: 250 筆，最新 2026-12-31（Yahoo Finance 6556.KL）",
   "Tata Steel: 253 筆，最新 2027-01-01（Yahoo Finance TATASTEEL.NS）",
