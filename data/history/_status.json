@@ -1,10 +1,10 @@
 {
- "updated": "2027-01-02T02:32:06+08:00",
+ "updated": "2027-01-02T11:30:25+08:00",
  "sea_errors": [
   "Vietcap: Expecting value: line 3 column 1 (char 4)",
   "TCBS: Expecting value: line 1 column 1 (char 0)",
-  "KBS: HTTPSConnectionPool(host='kbbuddywts.kbsec.com.vn', port=443): Max retries exceeded with url: /iis-server/investment/stocks/HPG/data_day?sdate=01-01-2026&edate=02-01-2027 (Caused by ConnectTimeoutError(<HTTPSConnection(host='kbbuddywts.kbsec.com.vn', port=443) at 0x7f2f11a0f6b0>, 'Connection to kbbuddywts.kbsec.com.vn timed out. (connect timeout=30)'))",
-  "VNDirect: HTTPSConnectionPool(host='finfo-api.vndirect.com.vn', port=443): Max retries exceeded with url: /v4/stock_prices?sort=date&q=code%3AHPG~date%3Agte%3A2026-01-01&size=400&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='finfo-api.vndirect.com.vn', port=443) at 0x7f2f11a164e0>, 'Connection to finfo-api.vndirect.com.vn timed out. (connect timeout=30)'))"
+  "KBS: HTTPSConnectionPool(host='kbbuddywts.kbsec.com.vn', port=443): Max retries exceeded with url: /iis-server/investment/stocks/HPG/data_day?sdate=01-01-2026&edate=02-01-2027 (Caused by ConnectTimeoutError(<HTTPSConnection(host='kbbuddywts.kbsec.com.vn', port=443) at 0x7f9a286bd4c0>, 'Connection to kbbuddywts.kbsec.com.vn timed out. (connect timeout=30)'))",
+  "VNDirect: HTTPSConnectionPool(host='finfo-api.vndirect.com.vn', port=443): Max retries exceeded with url: /v4/stock_prices?sort=date&q=code%3AHPG~date%3Agte%3A2026-01-01&size=400&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='finfo-api.vndirect.com.vn', port=443) at 0x7f9a28705e80>, 'Connection to finfo-api.vndirect.com.vn timed out. (connect timeout=30)'))"
  ],
  "report": [
   "中鋼: 242 筆，最新 2026-12-31（Yahoo Finance 2002.TW）",
